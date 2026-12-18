@@ -1,0 +1,56 @@
+/*
+ * Design tokens: every colour the site uses, for light and dark mode.
+ *
+ * Light is the default and is forced: device settings are ignored on purpose.
+ * Dark mode applies only when <html data-mode="dark"> is set by the manual
+ * toggle (see src/features/theme).
+ *
+ * Components never use raw hex values; they use these tokens through the
+ * Tailwind names defined in theme.css (e.g. bg-surface, text-brand).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Grounds: white is the primary colour, with off-white and cream shades. */
+  --bg: #ffffff; /* page background */
+  --surface: #faf7f0; /* off-white bands (Experience, Education) */
+  --cream: #f4efe3; /* tags and chips */
+  --line: #ebe4d4; /* borders and dividers */
+
+  /* Text */
+  --ink: #14161f; /* body text and headings */
+  --muted: #5d6170; /* secondary text */
+  --on-brand: #ffffff; /* text on brand-coloured fills */
+
+  /* Blue accent, from logo_blue.png */
+  --brand: #2a52c9; /* links, buttons, highlights */
+  --brand-light: #6b96ff; /* gradient start */
+  --brand-deep: #001a66; /* gradient end */
+
+  /* Illustration fills, lightest to strongest (cream into blue). */
+  --art-1: #f7f3ea;
+  --art-2: #ede5d3;
+  --art-3: #c9d6f7;
+  --art-4: #9db3ee;
+}
+
+:root[data-mode='dark'] {
+  color-scheme: dark;
+
+  --bg: #0a0f1c;
+  --surface: #121a2e;
+  --cream: #16213d;
+  --line: #232d45;
+
+  --ink: #e9edf7;
+  --muted: #9aa4bb;
+  --on-brand: #0a0f1c;
+
+  --brand: #7a9dff;
+
+  --art-1: #16213d;
+  --art-2: #1b2a50;
+  --art-3: #213465;
+  --art-4: #28407a;
+}

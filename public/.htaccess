@@ -1,0 +1,24 @@
+# Apache config for shared cPanel hosting.
+# Upload together with the contents of dist/ into public_html/.
+
+# Force HTTPS (enable AutoSSL / Let's Encrypt in cPanel first).
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Single-page app fallback: serve index.html for any path that is not a real
+# file or folder, so /work/live-wallpaper works on refresh and direct links.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+# Cache hashed build assets (e.g. index-BXk3ab12.js) for a year; files
+# without a hash (logo.png, resume.pdf, index.html) are always revalidated.
+<IfModule mod_headers.c>
+  <FilesMatch "-[A-Za-z0-9_-]{8,}\.(js|css|woff2?|png|jpe?g|webp|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^(index\.html|logo\.png|resume\.pdf)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

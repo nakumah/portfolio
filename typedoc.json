@@ -1,0 +1,14 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Ndeh Akumah portfolio: code reference",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "exclude": ["**/*.css", "src/main.tsx"],
+  "tsconfig": "tsconfig.app.json",
+  "out": "docs/api",
+  "readme": "README.md",
+  "excludePrivate": true,
+  "categorizeByGroup": true,
+  "navigation": { "includeCategories": true, "includeGroups": true },
+  "searchInComments": true
+}

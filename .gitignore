@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Generated API docs (rebuild with `npm run docs`)
+docs/api/
+
+# Logs and editor files
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Unzipped logo export
+Images/Logo/*.zip

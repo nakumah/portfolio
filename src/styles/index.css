@@ -1,0 +1,8 @@
+/*
+ * Stylesheet entry point, imported once in src/main.tsx.
+ * Order matters: Tailwind first, then tokens, theme mapping and base styles.
+ */
+@import 'tailwindcss';
+@import './tokens.css';
+@import './theme.css';
+@import './base.css';

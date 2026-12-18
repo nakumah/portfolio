@@ -1,0 +1,28 @@
+/*
+ * Tailwind theme: exposes the tokens from tokens.css as Tailwind utilities.
+ *
+ *   --color-surface  ->  bg-surface, text-surface, border-surface ...
+ *   --font-display   ->  font-display
+ *
+ * `inline` makes Tailwind reference the CSS variables directly, so switching
+ * data-mode on <html> recolours everything without a rebuild.
+ */
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-cream: var(--cream);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-on-brand: var(--on-brand);
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-brand-deep: var(--brand-deep);
+
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+}
+
+/* `dark:` utilities follow the manual toggle, not the device setting. */
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
