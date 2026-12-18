@@ -122,3 +122,38 @@ Every file also starts with a `@module` comment describing its purpose.
    with cPanel File Manager or FTP.
 3. In cPanel, turn on AutoSSL / Let's Encrypt. `.htaccess` then redirects all traffic to HTTPS,
    sends paths like `/work/mesh-tool` to `index.html`, and sets cache headers.
+
+## Automatic deploys (GitHub Actions + FTP)
+
+`.github/workflows/deploy.yml` builds the site on every push and pull request. On a push to
+`main` (or **Actions → Build and deploy → Run workflow**) it also uploads `dist/` to your host
+over FTP. Only changed files are uploaded. Pull requests are built and checked but never deployed.
+
+### One-time setup
+
+1. **Create an FTP account in cPanel** (_Files → FTP Accounts_). A dedicated account, e.g.
+   `deploy@yourdomain.com`, limited to the `public_html` folder is safest.
+   Note the **FTP server** name cPanel shows under _Configure FTP Client_ (often `ftp.yourdomain.com`).
+2. **Push this repo to GitHub** (a private repository is fine).
+3. In the GitHub repo open **Settings → Secrets and variables → Actions** and add:
+
+   | Kind     | Name             | Value                                                                                   |
+   | -------- | ---------------- | --------------------------------------------------------------------------------------- |
+   | Secret   | `FTP_SERVER`     | e.g. `ftp.yourdomain.com`                                                               |
+   | Secret   | `FTP_USERNAME`   | e.g. `deploy@yourdomain.com`                                                            |
+   | Secret   | `FTP_PASSWORD`   | the account's password                                                                  |
+   | Variable | `FTP_SERVER_DIR` | optional; default `./public_html/`. Use `./` if the account's home **is** `public_html` |
+   | Variable | `FTP_PROTOCOL`   | optional; default `ftps` (encrypted). Use `ftp` only if your host has no FTPS           |
+
+4. Push to `main` and watch the **Actions** tab. The first deploy uploads everything; later ones
+   upload only what changed.
+
+### Good to know
+
+- The deploy keeps a `.ftp-deploy-sync-state.json` file in the target folder to track what it
+  uploaded. Don't delete it, or the next deploy re-uploads everything.
+- Files that the deploy never uploaded (e.g. other folders you put in `public_html` yourself)
+  are left alone.
+- If the upload fails with a TLS or certificate error, your host may only support plain FTP:
+  set the `FTP_PROTOCOL` variable to `ftp`. Your password is then sent unencrypted, so prefer
+  asking your host to enable FTPS.

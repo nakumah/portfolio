@@ -1,0 +1,74 @@
+# Build the site and deploy it to cPanel shared hosting over FTP.
+#
+# - Pull requests: build and check only (no deploy).
+# - Push to main, or "Run workflow" in the Actions tab: build, then upload dist/.
+#
+# Setup (GitHub repo > Settings > Secrets and variables > Actions):
+#   Secrets   FTP_SERVER     e.g. ftp.yourdomain.com
+#             FTP_USERNAME   e.g. deploy@yourdomain.com
+#             FTP_PASSWORD
+#   Variables (optional)
+#             FTP_SERVER_DIR folder to upload into, ending in "/". Default "./public_html/".
+#                            If the FTP account's home already is public_html, set it to "./".
+#             FTP_PROTOCOL   "ftps" (default, encrypted) or "ftp" if your host has no TLS.
+#
+# See README.md > "Automatic deploys" for step-by-step instructions.
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push waits for the current one.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      # `build` also type-checks (tsc -b) before bundling.
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to cPanel over FTP
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './public_html/' }}
+          # Uploads only changed files, using a small state file it keeps on the
+          # server (.ftp-deploy-sync-state.json). Files deleted from dist/ are
+          # deleted on the server too; files it never uploaded are left alone.
+          log-level: standard
