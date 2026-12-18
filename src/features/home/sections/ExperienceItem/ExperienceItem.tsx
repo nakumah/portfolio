@@ -35,8 +35,8 @@ export function ExperienceItem({ job }: ExperienceItemProps) {
           {job.scale && <span className="font-normal text-muted"> · {job.scale}</span>}
         </p>
         <ul className="mt-2.5 mb-0 pl-[18px] text-muted">
-          {job.highlights.map((highlight) => (
-            <li key={highlight} className="my-1">
+          {job.highlights.map((highlight, index) => (
+            <li key={index} className="my-1">
               {highlight}
             </li>
           ))}

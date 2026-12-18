@@ -28,6 +28,10 @@
     @apply text-brand;
   }
 
+  ul {
+    list-style-type: disc;
+  }
+
   img,
   svg {
     display: block;

@@ -15,10 +15,10 @@ import type { Profile } from '@/types';
  */
 export const profile: Profile = {
   name: 'Ndeh Akumah',
-  title: 'Software engineer',
+  title: 'Software Engineer',
   location: 'Vancouver, BC',
   summary:
-    'I build engineering software, data integration systems and RESTful APIs, from 3D simulation GUIs used in well cementing research to payment apps with 50k+ users.',
+    'I build engineering software, data integration systems and RESTful APIs, from 3D simulation GUIs used in well cementing research to payment apps with and more.',
   email: 'ndehngwa@gmail.com',
   phoneDisplay: '+1 (778) 957-6756',
   phoneHref: '+17789576756',
@@ -28,14 +28,14 @@ export const profile: Profile = {
     {
       network: 'github',
       label: 'GitHub',
-      href: 'https://github.com/',
-      handle: 'github.com/your-handle',
+      href: 'https://github.com/nakumah',
+      handle: 'github.com/nakumah',
     },
     {
       network: 'linkedin',
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/',
-      handle: 'linkedin.com/in/your-handle',
+      href: 'https://www.linkedin.com/in/ndeh-akumah',
+      handle: 'linkedin.com/in/ndeh-akumah',
     },
   ],
 };
