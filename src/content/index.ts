@@ -12,5 +12,6 @@ export { experience } from './experience';
 export { navItems } from './navigation';
 export { profile } from './profile';
 export { projects } from './projects';
+export { OWNER_FAMILY_NAMES, PUBLICATION_GROUP_ORDER, publications } from './publications';
 export { skillGroups } from './skills';
 export { stats } from './stats';

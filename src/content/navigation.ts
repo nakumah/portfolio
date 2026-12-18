@@ -13,6 +13,7 @@ import type { NavItem } from '@/types';
 export const navItems: NavItem[] = [
   { label: 'Work', to: '/#work' },
   { label: 'Experience', to: '/#experience' },
+  { label: 'Publications', to: '/#publications' },
   { label: 'Skills', to: '/#skills' },
   { label: 'Contact', to: '#contact' },
   { label: 'All projects', to: '/work', showOnMobile: true },

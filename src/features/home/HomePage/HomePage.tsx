@@ -8,6 +8,7 @@ import {
   EducationSection,
   ExperienceSection,
   HeroSection,
+  PublicationsSection,
   SelectedWorkSection,
   SkillsSection,
   StatsBar,
@@ -27,6 +28,7 @@ export function HomePage() {
       <StatsBar />
       <SelectedWorkSection />
       <ExperienceSection />
+      <PublicationsSection />
       <SkillsSection />
       <EducationSection />
     </>

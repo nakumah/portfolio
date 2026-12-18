@@ -26,17 +26,18 @@ npm run dev       # local dev server at http://localhost:5173
 
 All text lives in **`src/content/`**. Components never hard-code it.
 
-| To change...                         | Edit                             |
-| ------------------------------------ | -------------------------------- |
-| Name, summary, email, phone, socials | `src/content/profile.ts`         |
-| Work history                         | `src/content/experience.ts`      |
-| Skills                               | `src/content/skills.ts`          |
-| Degrees                              | `src/content/education.ts`       |
-| Headline numbers                     | `src/content/stats.ts`           |
-| Header links                         | `src/content/navigation.ts`      |
-| A project or its case study          | `src/content/projects/<slug>.ts` |
-| Project order / add a project        | `src/content/projects/index.ts`  |
-| Resume PDF                           | replace `public/resume.pdf`      |
+| To change...                         | Edit                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| Name, summary, email, phone, socials | `src/content/profile.ts`                                                  |
+| Work history                         | `src/content/experience.ts`                                               |
+| Skills                               | `src/content/skills.ts`                                                   |
+| Degrees                              | `src/content/education.ts`                                                |
+| Publications                         | add BibTeX entries to `assets/references.bib` (add `doi` to link a title) |
+| Headline numbers                     | `src/content/stats.ts`                                                    |
+| Header links                         | `src/content/navigation.ts`                                               |
+| A project or its case study          | `src/content/projects/<slug>.ts`                                          |
+| Project order / add a project        | `src/content/projects/index.ts`                                           |
+| Resume PDF                           | replace `public/resume.pdf`                                               |
 
 ### Adding a project
 
