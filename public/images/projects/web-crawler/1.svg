@@ -1,0 +1,118 @@
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e8f1f8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="stoneGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a5568;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d3748;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" fill="url(#bgGradient)"/>
+
+  <!-- Left side: Curling stone with sheet lines -->
+  <g>
+    <!-- Curling sheet lines (faint) -->
+    <line x1="80" y1="80" x2="80" y2="320" stroke="#cbd5e0" stroke-width="1" stroke-dasharray="5,5" opacity="0.6"/>
+    <line x1="150" y1="80" x2="150" y2="320" stroke="#cbd5e0" stroke-width="1" stroke-dasharray="5,5" opacity="0.4"/>
+    <line x1="220" y1="80" x2="220" y2="320" stroke="#cbd5e0" stroke-width="1" stroke-dasharray="5,5" opacity="0.4"/>
+
+    <!-- Curling house (target circles) -->
+    <circle cx="150" cy="200" r="80" fill="none" stroke="#cbd5e0" stroke-width="2" opacity="0.5"/>
+    <circle cx="150" cy="200" r="55" fill="none" stroke="#cbd5e0" stroke-width="2" opacity="0.5"/>
+    <circle cx="150" cy="200" r="30" fill="none" stroke="#cbd5e0" stroke-width="2" opacity="0.5"/>
+
+    <!-- Curling stone -->
+    <ellipse cx="150" cy="200" rx="38" ry="40" fill="url(#stoneGradient)"/>
+    <ellipse cx="150" cy="200" rx="35" ry="37" fill="#3f4857" opacity="0.8"/>
+
+    <!-- Stone handle -->
+    <rect x="175" y="185" width="12" height="30" rx="6" fill="#8b5cf6" opacity="0.9"/>
+
+    <!-- Shine on stone -->
+    <ellipse cx="135" cy="185" rx="12" ry="15" fill="#ffffff" opacity="0.15"/>
+  </g>
+
+  <!-- Center: Transformation arrow -->
+  <g>
+    <defs>
+      <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+        <polygon points="0 0, 10 3, 0 6" fill="#3b82f6"/>
+      </marker>
+    </defs>
+
+    <!-- Arrow line -->
+    <path d="M 280 200 L 380 200" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrowhead)" fill="none"/>
+
+    <!-- Extract label -->
+    <text x="330" y="185" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#3b82f6" font-weight="600" text-anchor="middle">EXTRACT</text>
+    <text x="330" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#718096" text-anchor="middle">&amp; STRUCTURE</text>
+  </g>
+
+  <!-- Right side: Data grid representing the extracted scores -->
+  <g>
+    <!-- Grid background -->
+    <rect x="420" y="100" width="320" height="200" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+
+    <!-- Grid header -->
+    <rect x="420" y="100" width="320" height="30" rx="8" fill="url(#accentGradient)"/>
+
+    <!-- Header text -->
+    <text x="430" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#ffffff">Country</text>
+    <text x="510" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#ffffff">Draw 1</text>
+    <text x="590" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#ffffff">Draw 2</text>
+    <text x="670" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#ffffff">Score</text>
+
+    <!-- Dividing line -->
+    <line x1="420" y1="130" x2="740" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Grid rows with data -->
+    <g opacity="0.8">
+      <!-- Row 1 -->
+      <text x="430" y="155" font-family="monospace" font-size="10" fill="#2d3748">CAN</text>
+      <text x="510" y="155" font-family="monospace" font-size="10" fill="#3b82f6" font-weight="600">3</text>
+      <text x="590" y="155" font-family="monospace" font-size="10" fill="#3b82f6" font-weight="600">5</text>
+      <text x="670" y="155" font-family="monospace" font-size="10" fill="#059669" font-weight="600">W</text>
+      <line x1="420" y1="162" x2="740" y2="162" stroke="#f1f5f9" stroke-width="1"/>
+
+      <!-- Row 2 -->
+      <text x="430" y="185" font-family="monospace" font-size="10" fill="#2d3748">USA</text>
+      <text x="510" y="185" font-family="monospace" font-size="10" fill="#3b82f6" font-weight="600">2</text>
+      <text x="590" y="185" font-family="monospace" font-size="10" fill="#3b82f6" font-weight="600">4</text>
+      <text x="670" y="185" font-family="monospace" font-size="10" fill="#dc2626" font-weight="600">L</text>
+      <line x1="420" y1="192" x2="740" y2="192" stroke="#f1f5f9" stroke-width="1"/>
+
+      <!-- Row 3 -->
+      <text x="430" y="215" font-family="monospace" font-size="10" fill="#2d3748">SWE</text>
+      <text x="510" y="215" font-family="monospace" font-size="10" fill="#3b82f6" font-weight="600">4</text>
+      <text x="590" y="215" font-family="monospace" font-size="10" fill="#3b82f6" font-weight="600">6</text>
+      <text x="670" y="215" font-family="monospace" font-size="10" fill="#059669" font-weight="600">W</text>
+      <line x1="420" y1="222" x2="740" y2="222" stroke="#f1f5f9" stroke-width="1"/>
+
+      <!-- Row 4 -->
+      <text x="430" y="245" font-family="monospace" font-size="10" fill="#2d3748">GBR</text>
+      <text x="510" y="245" font-family="monospace" font-size="10" fill="#3b82f6" font-weight="600">1</text>
+      <text x="590" y="245" font-family="monospace" font-size="10" fill="#3b82f6" font-weight="600">2</text>
+      <text x="670" y="245" font-family="monospace" font-size="10" fill="#dc2626" font-weight="600">L</text>
+    </g>
+
+    <!-- CSV export indicator -->
+    <g>
+      <rect x="445" y="315" width="85" height="28" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+      <circle cx="460" cy="329" r="4" fill="#22c55e"/>
+      <text x="475" y="333" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#166534" font-weight="500">CSV Export</text>
+    </g>
+  </g>
+
+  <!-- Bottom label -->
+  <text x="400" y="370" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#2d3748" text-anchor="middle">Curling Scores Extractor</text>
+  <text x="400" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#718096" text-anchor="middle">Static HTML extraction • Tournament data structured • Manual simplicity, reliable results</text>
+</svg>
