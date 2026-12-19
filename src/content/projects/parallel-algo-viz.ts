@@ -22,7 +22,7 @@ export const parallelAlgoViz: Project = {
   category: 'Desktop',
   period: 'Personal project',
   role: 'Solo developer',
-  stack: ['Python', "Erlang", ],
+  stack: ['Python', 'Erlang'],
   motif: 'bars',
   featured: true,
   links: [

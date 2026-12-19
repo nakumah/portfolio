@@ -29,7 +29,11 @@ export function CaseStudyCover({ project }: CaseStudyCoverProps) {
   return (
     <figure className="relative m-0 aspect-[16/7] overflow-hidden rounded-[20px] bg-cream">
       {image ? (
-        <img src={image.src} alt={image.alt} className="h-full w-full object-cover border border-line" />
+        <img
+          src={image.src}
+          alt={image.alt}
+          className="h-full w-full border border-line object-cover"
+        />
       ) : (
         <ProjectArt motif={project.motif} />
       )}

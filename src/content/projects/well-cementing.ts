@@ -27,31 +27,31 @@ export const wellCementing: Project = {
   featured: true,
   links: [
     {
-      href: "https://complex.mech.ubc.ca/research/cementing/seal/",
-      label: "Complex Fluids Group"
-    }
+      href: 'https://complex.mech.ubc.ca/research/cementing/seal/',
+      label: 'Complex Fluids Group',
+    },
   ],
   caseStudy: {
     heroImage: {
-      alt: "Screenshot of well cementing software",
-      src: "/images/projects/well-cementing/1.png",
-      caption: "See full details at the complex fluids laboratory website"
+      alt: 'Screenshot of well cementing software',
+      src: '/images/projects/well-cementing/1.png',
+      caption: 'See full details at the complex fluids laboratory website',
     },
     gallery: [
       {
-        alt: "Screenshot coallage of well cemeting software",
-        src: "/images/projects/well-cementing/2.png",
-        caption: "Collage of well cementing software"
+        alt: 'Screenshot coallage of well cemeting software',
+        src: '/images/projects/well-cementing/2.png',
+        caption: 'Collage of well cementing software',
       },
       {
-        alt: "Screenshot showing sample numerical models",
-        src: "/images/projects/well-cementing/3.png",
-        caption: "Sample numerical models"
+        alt: 'Screenshot showing sample numerical models',
+        src: '/images/projects/well-cementing/3.png',
+        caption: 'Sample numerical models',
       },
       {
-        alt: "Screenshot  showing different measurement systems",
-        src: "/images/projects/well-cementing/4.png",
-        caption: "Different measurement systems"
+        alt: 'Screenshot  showing different measurement systems',
+        src: '/images/projects/well-cementing/4.png',
+        caption: 'Different measurement systems',
       },
     ],
     overview: [

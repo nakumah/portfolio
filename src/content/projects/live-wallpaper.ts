@@ -31,8 +31,8 @@ export const liveWallpaper: Project = {
       label: 'Github',
     },
     {
-      href: "https://activewallpaper-docs.readthedocs.io/",
-      label: "ReadTheDocs"
+      href: 'https://activewallpaper-docs.readthedocs.io/',
+      label: 'ReadTheDocs',
     },
   ],
   caseStudy: {
