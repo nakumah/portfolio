@@ -20,6 +20,21 @@ export interface SocialLink {
   handle: string;
 }
 
+
+/**
+ * Profile image with source and alt text.
+ *
+ * @category Content types
+ */
+export interface ProfileImage {
+  /** Path to the image, relative to the site root. */
+  src: string;
+  /** Alt text for the image. */
+  alt: string;
+  /** Caption for the image, shown below it. */
+  caption?: string;
+}
+
 /**
  * Everything the site needs to know about its owner.
  *
@@ -50,4 +65,6 @@ export interface Profile {
   resumeFileName: string;
   /** Public profiles, in display order. */
   socials: SocialLink[];
+  /** Image, typically a headshot, shown in the hero section. */
+  image?: ProfileImage;
 }
