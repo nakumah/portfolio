@@ -29,6 +29,10 @@ export const jokeTeller: Project = {
     {
       href: "https://github.com/nakumah/RoastMe",
       label: "GitHub"
+    },
+    {
+      href: "https://humorme.readthedocs.io",
+      label: "Documentation"
     }
   ],
   caseStudy: {
