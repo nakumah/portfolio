@@ -38,4 +38,9 @@ export const profile: Profile = {
       handle: 'linkedin.com/in/ndeh-akumah',
     },
   ],
+  image:{
+    src: '/images/profile/profile-cropped.jpeg',
+    alt: 'Ndeh Akumah headshot',
+    caption: 'Ndeh Akumah headshot'
+  }
 };

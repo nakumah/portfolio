@@ -75,7 +75,15 @@ export function HeroSection() {
         </div>
 
         <div className="aspect-[7/5] overflow-hidden rounded-[20px] bg-cream md:aspect-[7/6]">
-          <HeroArt />
+          {profile.image ? (
+            <img
+              src={profile.image.src}
+              alt={profile.image.alt}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <HeroArt />
+          )}
         </div>
       </Container>
     </section>
