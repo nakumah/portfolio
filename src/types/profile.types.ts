@@ -20,7 +20,6 @@ export interface SocialLink {
   handle: string;
 }
 
-
 /**
  * Profile image with source and alt text.
  *

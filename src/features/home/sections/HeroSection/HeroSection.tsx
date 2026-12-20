@@ -79,7 +79,7 @@ export function HeroSection() {
             <img
               src={profile.image.src}
               alt={profile.image.alt}
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
             />
           ) : (
             <HeroArt />
