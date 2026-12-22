@@ -18,6 +18,7 @@ import { jokeTeller } from './joke-teller';
 import { fileExplorer3d } from './file-explorer-3d';
 import { spotifyRecommender } from './spotify-recommender';
 import { chipTracker } from './chip-tracker';
+import { nimoCare } from './nimo-care';
 
 /**
  * Every project, in the order they appear on the site.
@@ -35,4 +36,5 @@ export const projects: Project[] = [
   fileExplorer3d,
   spotifyRecommender,
   chipTracker,
+  nimoCare,
 ];
