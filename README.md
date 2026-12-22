@@ -37,6 +37,9 @@ All text lives in **`src/content/`**. Components never hard-code it.
 | Header links                         | `src/content/navigation.ts`                                               |
 | A project or its case study          | `src/content/projects/<slug>.ts`                                          |
 | Project order / add a project        | `src/content/projects/index.ts`                                           |
+| Page titles, link preview text       | `src/content/seo.ts`                                                      |
+| Link preview image                   | replace `public/og-image.jpg` (1200x630, ideally under 300 KB)            |
+| Browser tab icon                     | replace `public/favicon.png` and `public/apple-icon.png`                  |
 | Resume PDF                           | replace `public/resume.pdf`                                               |
 
 ### Adding a project
@@ -53,6 +56,7 @@ Case study sections are all optional. In `npm run dev` an empty section shows a 
 
 ```
 public/                  Copied as-is into the build: logo, resume.pdf, .htaccess
+build/                   Vite plugin that writes each page's meta tags into static HTML
 src/
   app/                   App root and route table
   components/            Shared building blocks that know nothing about features
@@ -60,7 +64,7 @@ src/
     layout/              SiteLayout, SiteHeader, SiteFooter, Logo, MainNav, PageTransition
     illustrations/       HeroArt and ProjectArt (one file per motif in motifs/)
     icons/               GitHub / LinkedIn marks (other icons come from lucide-react)
-    seo/                 PageMeta (<title> and description)
+    seo/                 PageMeta (<title>, description, canonical and link preview tags)
   content/               All site text and data (see above)
   features/              One folder per feature, each with its own components
     home/                Home page and its sections
@@ -122,7 +126,8 @@ Every file also starts with a `@module` comment describing its purpose.
 2. Upload **the contents of** `dist/` (including the hidden `.htaccess`) into `public_html/`
    with cPanel File Manager or FTP.
 3. In cPanel, turn on AutoSSL / Let's Encrypt. `.htaccess` then redirects all traffic to HTTPS,
-   sends paths like `/work/mesh-tool` to `index.html`, and sets cache headers.
+   serves `/work/mesh-tool` from `prerendered/work/mesh-tool.html` (other paths fall back to
+   `index.html`), and sets cache headers.
 
 ## Automatic deploys (GitHub Actions + FTP)
 

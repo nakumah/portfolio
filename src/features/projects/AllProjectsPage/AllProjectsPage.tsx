@@ -6,7 +6,7 @@
 import { useMemo, useState } from 'react';
 import { PageMeta } from '@/components/seo';
 import { Breadcrumbs, Section, SectionHeading } from '@/components/ui';
-import { projects } from '@/content';
+import { allProjectsMeta, projects } from '@/content';
 import {
   ALL_CATEGORIES,
   filterProjectsByCategory,
@@ -31,10 +31,7 @@ export function AllProjectsPage() {
 
   return (
     <>
-      <PageMeta
-        title="All projects"
-        description="Research, desktop, web and mobile projects by Ndeh Akumah, each with its own case study."
-      />
+      <PageMeta {...allProjectsMeta} />
       <Section labelledBy="all-projects-heading">
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'All projects' }]} />
         <SectionHeading

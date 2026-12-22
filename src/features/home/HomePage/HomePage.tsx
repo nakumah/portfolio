@@ -4,6 +4,7 @@
  * @module features/home/HomePage
  */
 import { PageMeta } from '@/components/seo';
+import { homeMeta } from '@/content';
 import {
   EducationSection,
   ExperienceSection,
@@ -23,7 +24,7 @@ import {
 export function HomePage() {
   return (
     <>
-      <PageMeta description="Ndeh Akumah, software engineer in Vancouver, BC. Engineering software, data integration systems, REST APIs and 3D tools." />
+      <PageMeta {...homeMeta} />
       <HeroSection />
       <StatsBar />
       <SelectedWorkSection />

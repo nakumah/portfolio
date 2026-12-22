@@ -6,7 +6,7 @@
 import { useParams } from 'react-router';
 import { PageMeta } from '@/components/seo';
 import { Container } from '@/components/ui';
-import { projects } from '@/content';
+import { getProjectMeta, projects } from '@/content';
 import { NotFoundPage } from '@/features/not-found';
 import { IS_DEVELOPMENT } from '@/lib/env';
 import { findProjectBySlug, getAdjacentProjects } from '@/lib/projects';
@@ -39,7 +39,7 @@ export function CaseStudyPage() {
 
   return (
     <Container>
-      <PageMeta title={project.title} description={project.summary} />
+      <PageMeta {...getProjectMeta(project)} />
       <CaseStudyHeader project={project} />
       <CaseStudyCover project={project} />
       <div className="grid gap-[clamp(24px,5vw,72px)] py-14 min-[820px]:grid-cols-[minmax(0,220px)_minmax(0,1fr)]">
