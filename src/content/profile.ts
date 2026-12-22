@@ -18,8 +18,8 @@ export const profile: Profile = {
   title: 'Software Engineer',
   location: 'Vancouver, BC',
   summary:
-    'I build engineering software, data integration systems and RESTful APIs, from 3D simulation GUIs used in well cementing research to payment apps with and more.',
-  email: 'ndehngwa@gmail.com',
+    'I build engineering software, data integration systems and RESTful APIs, from 3D simulation GUIs used in well cementing research to payment apps and more.',
+  email: 'contact@ndehakumah.com',
   phoneDisplay: '+1 (778) 957-6756',
   phoneHref: '+17789576756',
   resumePath: '/resume.pdf',
@@ -39,7 +39,7 @@ export const profile: Profile = {
     },
   ],
   image: {
-    src: '/images/profile/profile-cropped.jpeg',
+    src: '/images/profile/profile.jpeg',
     alt: 'Ndeh Akumah headshot',
     caption: 'Ndeh Akumah headshot',
   },
